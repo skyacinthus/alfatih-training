@@ -50,17 +50,17 @@ class IKListener(Node):
 
     def on_timer(self):
         try:
-            t = self.tf_buffer.lookup_transform('base_link', 'end_effector', rclpy.time.Time())
+            t = self.tf_buffer.lookup_transform('base_link', 'end_effector', rclpy.time.Time()) #queries latest transform from base linnk to end effector (nnt ditranslasi)
         except TransformException as ex:
-            self.get_logger().info(f'Count not Transform: {ex}')
+            self.get_logger().info(f'Could not Transform: {ex}')
             return
  
-        p = t.transform.translation
-        s1, s2, s3 = IK(p.x, p.y, p.z)
+        p = t.transform.translation #offset x y z -> transform.rotation is a quaternion
+        s1, s2, s3 = IK(p.x, p.y, p.z) 
         self.get_logger().info(
             f'position =({p.x:.3f}, {p.y:.3f}, {p.z:.3f})  '
             f'joint1 ={s1:.3f}  joint2={s2:.3f}  joint3={s3:.3f} rad')
-        self.publisher.publish(Float64MultiArray(data=[s1, s2, s3]))
+        self.publisher.publish(Float64MultiArray(data=[s1, s2, s3])) #publish to topic
 
 def main():
     rclpy.init()
