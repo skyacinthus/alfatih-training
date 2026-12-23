@@ -1,0 +1,23 @@
+controller_manager: #program utama ros yg mengatur semua hal 
+  ros__parameters: 
+    update_rate: 50 #mengatur seberapa cepat servo ditulis (satuan Hz)
+
+    joint_state_broadcaster: #mengirimkan sudut ke servo, membaca posisi saat ini 
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    joint_trajectory_controller: #mengirimkan target sudut, nama, bebas, tipenya position controller 
+      type: joint_trajectory_controller/JointTrajectoryController
+
+
+joint_trajectory_controller:
+  ros__parameters:
+    joints:
+      - joint_1
+      - joint_2
+      - joint_3
+
+    command_interfaces:
+      - position
+
+    state_interfaces:
+      - position  
