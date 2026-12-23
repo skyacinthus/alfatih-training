@@ -25,12 +25,17 @@ def IK(end_x, end_y, end_z):
 
     f2 = math.acos(max(-1.0, min(1.0, cos_f2))) # f2 = femur to end, clamp acos -> rounding error
 
-    f = f1 - f2
+    fv1 = f1 + f2
+    fv2 = f1 - f2
 
     cos_t = (femur**2 + tibia**2 - a**2)/(2*femur*tibia)
-    t = math.pi - math.acos(max(-1.0, min(1.0, cos_t)))
+    tv1 = math.acos(max(-1.0, min(1.0, cos_t))) - math.pi
 
-    return c, f, t
+    cos_t = (femur**2 + tibia**2 - a**2)/(2*femur*tibia)
+    tv2 = math.pi - math.acos(max(-1.0, min(1.0, cos_t)))
+
+
+    return c, fv1, tv1, fv2, tv2
 
 class IKListener(Node):
     def __init__(self):
@@ -56,10 +61,10 @@ class IKListener(Node):
             return
  
         p = t.transform.translation #offset x y z -> transform.rotation is a quaternion
-        s1, s2, s3 = IK(p.x, p.y, p.z) 
+        s1, s2, s3, s4, s5 = IK(p.x, p.y, p.z) 
         self.get_logger().info(
             f'position =({p.x:.3f}, {p.y:.3f}, {p.z:.3f})  '
-            f'joint1 ={s1:.3f}  joint2={s2:.3f}  joint3={s3:.3f} rad')
+            f'joint1 ={s1:.3f}  joint2={s2:.3f}  joint3={s3:.3f} versi 2: joint2 = {s4:.3f} joint3 = {s5:.3f}')
         self.publisher.publish(Float64MultiArray(data=[s1, s2, s3])) #publish to topic
 
 def main():

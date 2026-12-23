@@ -1,11 +1,11 @@
 <?xml version="1.0"?>
-<robot name="day2">
+<robot name="day3">
 
     <link name="base_link">
         <visual>
-            <origin xyz="0 0 0.45"/>
+            <origin xyz="0 0 -0.225"/>
             <geometry>
-                <cylinder radius="0.05" length="0.9"/>
+                <cylinder radius="0.05" length="0.45"/>
             </geometry>
             <material name='blue'>
                 <color rgba="0.1 0.6 0.8 1"/>
@@ -15,9 +15,9 @@
 
     <link name="coxa">
         <visual>
-            <origin xyz="0 0 0.35"/>
+            <origin xyz="0.125 0 0" rpy="0 1.57 0"/>
             <geometry>
-                <cylinder radius="0.05" length="0.7"/>
+                <cylinder radius="0.05" length="0.25"/>
             </geometry>
             <material name='yellow'>
                 <color rgba="0.6 0.7 0 1"/>
@@ -27,7 +27,7 @@
 
     <link name="femur">
         <visual>
-            <origin xyz="0 0 0.25"/>
+            <origin xyz="0.25 0 0" rpy="0 1.57 0"/>
             <geometry>
                 <cylinder radius="0.05" length="0.5"/>
             </geometry>
@@ -39,9 +39,9 @@
 
     <link name="tibia">
         <visual>
-            <origin xyz="0 0 0.15"/>
+            <origin xyz="0 0 -0.44375"/>
             <geometry>
-                <cylinder radius="0.05" length="0.3"/>
+                <cylinder radius="0.05" length="0.8875"/>
             </geometry>
             <material name='pink'>
                 <color rgba="0.5 0 0.4 1.0"/>
@@ -62,15 +62,15 @@
     <joint name="joint_1" type="revolute">
         <parent link="base_link"/>
         <child link="coxa"/>
-        <origin xyz="0 0 0.9"/> 
-        <axis xyz="1 0 0"/>
+        <origin xyz="0 0 -0.45"/> 
+        <axis xyz="0 0 1"/>
         <limit effort="10" velocity="1.0" lower="-1.57" upper="1.57" />    <!-- limit satuan rad-->
     </joint>
 
     <joint name="joint_2" type="revolute">
         <parent link="coxa"/>
         <child link="femur"/>
-        <origin xyz="0 0 0.7"/>
+        <origin xyz="0.25 0 0"/>
         <axis xyz="0 1 0"/>
         <limit effort="10" velocity="1.0" lower="-1.57" upper="1.57" />    
     </joint>
@@ -78,7 +78,7 @@
     <joint name="joint_3" type="revolute">
         <parent link="femur"/>
         <child link="tibia"/>
-        <origin xyz="0 0 0.5"/>
+        <origin xyz="0.55 0 0"/>
         <axis xyz="0 1 0"/>
         <limit effort="10" velocity="1.0" lower="-1.57" upper="1.57"/>
     </joint>
@@ -86,7 +86,7 @@
     <joint name="end_effector_joint" type="fixed">
         <parent link="tibia"/>
         <child link="end_effector"/>
-        <origin xyz="0 0 0.3"/>
+        <origin xyz="0 0 -0.8875"/>
     </joint>
 
         <ros2_control name="arm_ros2_control" type="system">
