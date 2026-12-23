@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="https://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="loky_ros2_control" params="name">
+
+    <ros2_control name="loky_ros2_control" type="system">
+        <hardware>
+            <plugin>mock_components/GenericSystem</plugin>
+        </hardware>
+
+        <joint name="joint_1">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <joint name="joint_2">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <joint name="joint_3">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+    </ros2_control>
+
+  </xacro:macro>
+</robot>

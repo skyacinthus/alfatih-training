@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<robot name="arm" xmlns:xacro="https://www.ros.org/wiki/xacro">
+    <xacro:include filename="$(find arm_model)/urdf/loky.description.xacro" />
+    <xacro:include filename="$(find arm_model)/urdf/loky.ros2_control.xacro" />
+
+    <xacro:loky_description />
+    <xacro:loky_ros2_control name="test" />
+</robot>
