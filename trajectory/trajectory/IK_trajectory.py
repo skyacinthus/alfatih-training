@@ -21,9 +21,8 @@ def IK(end_x, end_y, end_z):
 
     f2 = math.acos(max(-1.0, min(1.0, cos_f2))) # f2 = femur to end, clamp acos -> rounding error
 
-    fv1 = -(f1 + f2) #pos turun, neg naik
-
+    fv1 = f1 + f2
     cos_t = (femur**2 + tibia**2 - a**2)/(2*femur*tibia)
-    tv1 = math.pi/2 - math.acos(max(-1.0, min(1.0, cos_t))) #90 deg at zero (pos x sudutnya neg)
+    tv1 = math.acos(max(-1.0, min(1.0, cos_t))) - math.pi/2 #90 deg at zero (pos x sudutnya neg)
 
     return c, fv1, tv1

@@ -76,7 +76,7 @@
         <parent link="coxa"/>
         <child link="femur"/>
         <origin xyz="0.25 0 0"/>
-        <axis xyz="0 1 0"/>
+        <axis xyz="0 -1 0"/>
         <limit effort="10" velocity="1.0" lower="-1.57" upper="1.57" />    
     </joint>
 
@@ -84,7 +84,7 @@
         <parent link="femur"/>
         <child link="tibia"/>
         <origin xyz="0.55 0 0"/>
-        <axis xyz="0 1 0"/>
+        <axis xyz="0 -1 0"/>
         <limit effort="10" velocity="1.0" lower="-1.57" upper="1.57"/>
     </joint>
 
