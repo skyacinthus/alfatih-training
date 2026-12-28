@@ -1,10 +1,5 @@
 import math 
 
-import rclpy
-from rclpy.node import Node
-
-from std_msgs.msg import Float64MultiArray
-
 base = 0.45
 coxa = 0.25
 femur  = 0.55   
