@@ -3,7 +3,7 @@ import math
 base = 0.45
 coxa = 0.25
 femur  = 0.55   
-tibia  = 0.8875     
+tibia  = 0.8675     
 
 def IK(end_x, end_y, end_z):
 

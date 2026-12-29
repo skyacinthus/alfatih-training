@@ -24,7 +24,8 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            'trajectory_pub = trajectory.trajectory_pub:main'
+            'trajectory_pub = trajectory.trajectory_pub:main',
+            'bezier_position_controller = trajectory.bezier_position_controller:main'
         ],
     },
 )
