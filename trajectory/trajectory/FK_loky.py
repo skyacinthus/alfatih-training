@@ -40,41 +40,17 @@ leg_config = {
 
 def FK(legnum, c, f, t):
     theta, x, y, z = leg_config[legnum] 
-    tleg = translasi(x, y, z)
+    t0 = translasi(x, y, z)
 
-    # rad_t0 = np.deg2rad(30 + ((leg-1 )*60))
-    t0 = rotz(theta, 0, 0, -0.06344)
+    t1 = rotz(theta, 0, 0, -0.06344)
 
-    # tleg & t0
-    #  x = 0.075 y = 0.043301 z = 0.08694 base to coxa
+    t2 = rotz(np.deg2rad(c), 0.025, 0, 0)
 
-    rad_t1 = np.deg2rad(c)
-    t1 = np.array([
-        [np.cos(rad_t1), -np.sin(rad_t1), 0, 0.025],
-        [np.sin(rad_t1), np.cos(rad_t1), 0, 0],
-        [0, 0, 1, 0],
-        [0, 0, 0, 1]
-    ]) #rotasi pitch -> translasi dari coxa ke femur (x) 
+    t3 = roty(np.deg2rad(f), 0.055, 0, 0)
 
-    # untuk inverse kinematics t1 translasi aja 
-
-    rad_t2 = np.deg2rad(f)
-    t2 = np.array([
-        [np.cos(rad_t2), 0, np.sin(rad_t2), 0.055],
-        [0, 1, 0, 0],
-        [-np.sin(rad_t2), 0, np.cos(rad_t2), 0],
-        [0, 0, 0, 1]
-    ]) #rotasi pitch -> translasi dari femur ke femur (x) 
-
-    rad_t3 = np.deg2rad(t)
-    t3 = np.array([
-            [np.cos(rad_t3), 0, np.sin(rad_t3), 0],
-            [0, 1, 0, 0],
-            [-np.sin(rad_t3), 0, np.cos(rad_t3), -0.08675],
-            [0, 0, 0, 1]
-    ]) #rotasi pitch -> translasi dari tibia ke end effector (x) 
+    t4 = roty(np.deg2rad(t), 0, 0, -0.08675)
     
-    return tleg @ t0 @ t1 @ t2 @ t3
+    return t0 @ t1 @ t2 @ t3 @ t4
      
 
 leg_num = int(input("leg: "))
